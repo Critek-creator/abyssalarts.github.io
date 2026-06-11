@@ -53,9 +53,10 @@
   --amber-warm: #B07A12;
   --amber-bright: #f59e0b;
   --amber-dim: #8B6914;
+  --amber-low: #755A10; /* faint-but-perceivable text (≥3:1 on --bg); --amber-faint is borders/dividers only */
   --amber-faint: #3D2F0A;
   --text-primary: #D4890A;
-  --text-secondary: #8B6914;
+  --text-secondary: #9C7616; /* 4.8:1 on --bg — keeps dim-amber text above WCAG AA 4.5:1 */
   --text-body: #B09860;
   --red: #CC3333;
   --green: #7BA05B;
@@ -175,9 +176,13 @@ a:hover {
   color: var(--amber-bright);
 }
 
-a:focus-visible {
-  outline: 1px solid var(--amber-dim);
-  outline-offset: 4px;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
 }
 
 /* ═══ ANIMATIONS ═══ */

@@ -67,6 +67,7 @@
 		letter-spacing: 2px;
 		text-transform: uppercase;
 		text-shadow: 0 0 15px var(--glow);
+		white-space: nowrap;
 	}
 
 	.nav-links {
@@ -89,8 +90,8 @@
 	}
 
 	.nav-link:focus-visible {
-		outline: 1px solid var(--amber-dim);
-		outline-offset: 4px;
+		outline: 2px solid var(--amber);
+		outline-offset: 3px;
 	}
 
 	.nav-separator {
@@ -116,24 +117,31 @@
 	}
 
 	.nav-login:focus-visible {
-		outline: 1px solid var(--amber);
+		outline: 2px solid var(--amber);
 		outline-offset: 2px;
 	}
 
 	@media (max-width: 600px) {
+		.nav {
+			padding: 6px 16px;
+		}
+
 		.nav-links .nav-separator {
 			display: none;
 		}
 
 		.nav-links {
-			gap: 12px;
+			gap: 4px;
 			flex-wrap: wrap;
 			justify-content: flex-end;
 		}
 
+		/* Touch targets: padding lifts each link to a ~44px hit area
+		   without changing the visual size of the labels. */
 		.nav-link {
-			font-size: 10px;
+			font-size: 11px;
 			letter-spacing: 1px;
+			padding: 14px 8px;
 		}
 
 		.nav-brand {
@@ -142,18 +150,19 @@
 		}
 
 		.nav-login {
-			font-size: 10px;
-			padding: 3px 10px;
+			font-size: 11px;
+			padding: 12px 14px;
 		}
 	}
 
 	@media (max-width: 400px) {
 		.nav-links {
-			gap: 8px;
+			gap: 2px;
 		}
 
 		.nav-link {
-			font-size: 9px;
+			font-size: 10px;
+			padding: 14px 6px;
 		}
 	}
 </style>

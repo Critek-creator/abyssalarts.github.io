@@ -15,15 +15,23 @@ export interface Comment {
 }
 
 export async function getComments(product: string): Promise<Comment[]> {
-	const result = await getDb().execute({
-		sql: `SELECT c.id, c.user_id, u.username, c.product, c.body, c.parent_id,
-		             c.created_at, c.edited_at, c.deleted
-		      FROM comments c
-		      JOIN users u ON c.user_id = u.id
-		      WHERE c.product = ? AND c.deleted = 0
-		      ORDER BY c.created_at ASC`,
-		args: [product]
-	});
+	// Comments are enhancement content — a DB failure here must not 500 the
+	// product page. Degrade to an empty thread; mutations below still throw.
+	let result;
+	try {
+		result = await getDb().execute({
+			sql: `SELECT c.id, c.user_id, u.username, c.product, c.body, c.parent_id,
+			             c.created_at, c.edited_at, c.deleted
+			      FROM comments c
+			      JOIN users u ON c.user_id = u.id
+			      WHERE c.product = ? AND c.deleted = 0
+			      ORDER BY c.created_at ASC`,
+			args: [product]
+		});
+	} catch (err) {
+		console.error(`getComments(${product}) failed, rendering without comments:`, err);
+		return [];
+	}
 
 	const all = result.rows as unknown as Comment[];
 	const topLevel: Comment[] = [];

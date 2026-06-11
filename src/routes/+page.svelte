@@ -97,8 +97,8 @@
 	<div use:reveal>
 		<ProductCard
 			name="Rift"
-			price="Coming soon"
-			status="dev"
+			price="Free — open source (MIT)"
+			status="live"
 			description="A terminal-aesthetic development environment built on Rust, Tauri, and Svelte. Claude Code integration, modular pane system, skills marketplace. The IDE that improves itself."
 			features={['Terminal Aesthetic', 'Claude Code Integration', 'Pane System', 'Skills Marketplace', 'Self-Healing Hooks']}
 			href="/products/rift"
@@ -242,7 +242,7 @@
 
 	.hero-tagline {
 		font-size: 12px;
-		color: var(--amber-dim);
+		color: var(--text-secondary);
 		font-style: italic;
 		letter-spacing: 0.5px;
 		opacity: 0;
@@ -532,14 +532,14 @@
 
 	.footer-tagline {
 		font-size: 11px;
-		color: var(--amber-dim);
+		color: var(--text-secondary);
 		font-style: italic;
 		margin-top: 8px;
 	}
 
 	.footer-exit {
 		font-size: 10px;
-		color: var(--amber-faint);
+		color: var(--amber-low);
 		margin-top: 16px;
 		letter-spacing: 1px;
 	}

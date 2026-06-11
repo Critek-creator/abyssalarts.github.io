@@ -25,7 +25,7 @@
 	.depth-label {
 		font-size: 9px;
 		letter-spacing: 3px;
-		color: var(--amber-faint);
+		color: var(--amber-low);
 		text-transform: uppercase;
 	}
 
